@@ -49,16 +49,13 @@ public class PetriDish {
     }
 
     public int tick() {
-        // 1
         tickNumber++;
 
-        // 2: remember how many microbes were here before this tick
         int before = count;
         for (int i = 0; i < before; i++) {
             slots[i].live();
         }
 
-        // 3: division, daughters are appended after index before - 1
         int added = 0;
         for (int i = 0; i < before; i++) {
             Microbe daughter = slots[i].divide();
@@ -67,7 +64,6 @@ public class PetriDish {
             }
         }
 
-        // 4
         return added;
     }
 
